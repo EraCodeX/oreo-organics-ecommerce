@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>OreoOrganics</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Container */
+    #cart {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    #cart h1 {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    /* Cart items */
+    #cart-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cart-item {
+      flex: 1 1 30%;
+      min-width: 250px;
+      box-sizing: border-box;
+    }
+
+    .cart-item:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .cart-item h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .cart-item p {
+      margin: 4px 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    /* Trash icon */
+    .cart-item .trash-bin {
+      cursor: pointer;
+      font-size: 22px;
+      color: #ff4d4f;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .cart-item .trash-bin:hover {
+      color: #d9363e;
+      transform: scale(1.2);
+    }
+
+    /* Subtotal / totals */
+    #subtotal {
+      margin-top: 35px;
+      padding: 25px 20px;
+      background-color: #fafafa;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    #subtotal h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    #subtotal table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    #subtotal table td {
+      padding: 14px 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    #subtotal table td:first-child {
+      font-weight: 500;
+    }
+
+    #final-total {
+      font-size: 22px;
+      color: #28a745;
+      font-weight: 700;
+    }
+
+    #cart-count {
+      background-color: red;
+      color: white;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8em;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+
+    /* Coupon input & button */
+    #coupon input {
+      width: 65%;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-right: 12px;
+      transition: all 0.3s ease;
+    }
+
+    #coupon input:focus {
+      outline: none;
+      border-color: #28a745;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.3);
+    }
+
+    .normal,
+    #apply-coupon-button,
+    #paypal-custom-button {
+      padding: 12px 30px;
+      background-color: #28a745;
+      color: #fff;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .normal:hover,
+    #apply-coupon-button:hover,
+    #paypal-custom-button:hover {
+      background-color: #218838;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+
+      #coupon input {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #cart h1 {
+        font-size: 28px;
+      }
+
+      .cart-item h2 {
+        font-size: 18px;
+      }
+
+      .cart-item p {
+        font-size: 14px;
+      }
+
+      #subtotal h3 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="zoom-wrapper">
+    <section id="header">
+      <a href="#"><img src="images/logo.png" alt="Logo" /></a>
+      <div>
+        <ul id="navbar">
+          <li>
+            <a href="#" id="close"><i class="fas fa-times"></i></a>
+          </li>
+          <li><a class="active" href="index.html" data-lang="home">Home</a></li>
+          <li><a href="shop.html" data-lang="shop">Shop</a></li>
+          <li><a href="blog.html" data-lang="blog">Blog</a></li>
+          <li><a href="about.html" data-lang="about">About</a></li>
+          <li><a href="contact.html" data-lang="contact">Contact</a></li>
+          <li id="lg-bag" style="position: relative">
+            <a href="cart.html">
+              <i class="fas fa-shopping-bag"></i>
+              <span id="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div id="mobile">
+        <li id="lg-bag" style="position: relative">
+          <a href="cart.html">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+          </a>
+        </li>
+        <i id="bar" class="fas fa-outdent"></i>
+      </div>
+    </section>
+    <section id="page-header">
+      <p>OreoOrganics</p>
+    </section>
+    <section id="cart">
+      <h1>Your Cart</h1>
+      <div id="cart-items"></div>
+      <div id="total">Total: $0.00</div>
+    </section>
+
+    <section id="cart-add" class="section-p1">
+      <div id="coupon">
+        <h3>Apply Coupon</h3>
+        <div>
+          <input type="text" id="coupon-input" placeholder="Enter Your Coupon" />
+          <button id="apply-coupon-button" class="normal">Apply</button>
+        </div>
+      </div>
+      <div id="subtotal">
+        <h3>Cart Totals</h3>
+        <table>
+          <tr>
+            <td>Cart Subtotal</td>
+            <td id="cart-subtotal">$0.00</td>
+          </tr>
+          <tr>
+            <td>Shipping</td>
+            <td>Free</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td><strong id="final-total">$0.00</strong></td>
+          </tr>
+        </table>
+        <button id="paypal-custom-button" class="normal">
+          Pay with PayPal
+        </button>
+        <div id="paypal-button" style="display: none"></div>
+      </div>
+    </section>
+
+    <section id="whatsapp-button">
+      <a href="https://api.whatsapp.com/send?phone=0695248404" target="_blank">
+        <img src="images/w.png" alt="WhatsApp" />
+      </a>
+    </section>
+
+    <footer class="section-p1">
+      <div class="col">
+        <img src="images/logo.png" class="logo" alt="">
+        <h4 data-lang="contact">Contact</h4>
+        <p><strong><span data-lang="address">Address</span>: Tirana, Durres, Albania</strong></p>
+        <p><strong><span data-lang="phone">Phone</span>: 0695248404</strong></p>
+        <p><strong><span data-lang="hours">Hours</span>: 08:00-21:00</strong></p>
+        <div class="follow">
+          <h4 data-lang="follow_us">Follow us</h4>
+          <div class="icon">
+            <i class="fab fa-facebook-f" style="color: #3b5998;"></i>
+            <i class="fab fa-instagram" style="color: #bc2a8d;"></i>
+            <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <h4 data-lang="about">About</h4>
+        <a href="#" data-lang="about_us">About us</a>
+        <a href="#" data-lang="delivery_information">Delivery Information</a>
+        <a href="#" data-lang="privacy_policy">Privacy Policy</a>
+        <a href="#" data-lang="term_condition">Term & Condition</a>
+        <a href="#" data-lang="contact_us">Contact Us</a>
+      </div>
+      <div class="col">
+        <h4 data-lang="my_account">My account</h4>
+        <a href="#" data-lang="sign_in">Sign In</a>
+        <a href="#" data-lang="view_cart">View Cart</a>
+        <a href="#" data-lang="my_wishlist">My WishList</a>
+        <a href="#" data-lang="track_order">Track my Order</a>
+        <a href="#" data-lang="help">Help</a>
+      </div>
+      <div class="col install">
+        <h4 data-lang="install_app">Install App</h4>
+        <p data-lang="from_app_store">From App Store or Google Play</p>
+        <div class="row">
+          <img src="images/pay.png" width="40px" height="30px" alt="">
+          <img src="images/play.png" width="40px" height="30px" alt="">
+        </div>
+        <p data-lang="secured_payment_gateways">Secured Payment Gateways</p>
+        <img src="images/pay1.png" alt="" width="40px" height="30px">
+      </div>
+      <div class="copyright">
+        <p data-lang="copyright">@2023, OreoOrganics - Era Hidaj</p>
+      </div>
+      <div id="language-selector" style="display: none;">
+        <table>
+          <p id="greeting" data-lang="welcome">Welcome</p>
+          <tr>
+            <td><button onclick="changeLanguage('en')" data-lang="english">English</button></td>
+            <td><button onclick="changeLanguage('al')" data-lang="albania">Albania</button></td>
+          </tr>
+        </table>
+      </div>
+    </footer>
+
+    <script
+      src="https://www.paypal.com/sdk/js?client-id=Aa_xFyEIJV1_MbdWaWJlUbuKjoaDsvQeaZ_9V913n9UkqAFavo9b6hWl_f9Wze3gRHjjDUBPoDJZ8OBN"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const cartItemsContainer = document.getElementById("cart-items");
+        const totalElement = document.getElementById("total");
+        const cartSubtotalElement = document.getElementById("cart-subtotal");
+        const finalTotalElement = document.getElementById("final-total");
+        const applyCouponButton = document.getElementById(
+          "apply-coupon-button"
+        );
+        const paypalButton = document.getElementById("paypal-button");
+        const clearCartButton = document.getElementById("clear-cart-button");
+
+        function initializeCart() {
+          const cartInitialized = localStorage.getItem("cart_initialized");
+
+          if (!cartInitialized) {
+            localStorage.removeItem("cart");
+            localStorage.setItem("cart_initialized", "true");
+          }
+        }
+
+        initializeCart();
+
+        function updateCartDisplay() {
+          const cart = JSON.parse(localStorage.getItem("cart")) || [];
+          let total = 0;
+          cartItemsContainer.innerHTML = "";
+          if (cart.length === 0) {
+            cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+            totalElement.innerHTML = "Total: $0.00";
+            cartSubtotalElement.innerHTML = "$0.00";
+            finalTotalElement.innerHTML = "$0.00";
+            paypalButton.style.display = "none";
+            document.getElementById("paypal-custom-button").style.display =
+              "none";
+          } else {
+            cart.forEach((product, index) => {
+              const productDiv = document.createElement("div");
+              productDiv.className = "cart-item";
+              productDiv.innerHTML = `
+                <div>
+                    <h2>${product.name}</h2>
+                    <p>Price: $${product.price}</p>
+                    <p>Quantity: ${product.quantity}</p>
+                    <p>Subtotal: $${product.subtotal}</p>
+                    <i class="fas fa-trash trash-bin" data-index="${index}"></i>
+                </div>
+            `;
+              cartItemsContainer.appendChild(productDiv);
+              total += product.subtotal;
+            });
+
+            cartSubtotalElement.innerHTML = `$${total.toFixed(2)}`;
+            finalTotalElement.innerHTML = `$${total.toFixed(2)}`;
+            totalElement.innerHTML = `Total: $${total.toFixed(2)}`;
+            document.getElementById("paypal-custom-button").style.display =
+              "block";
+            paypalButton.style.display = "none";
+          }
+        }
+
+        function updateCartCount() {
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+          let totalItems = cart.reduce(
+            (sum, product) => sum + product.quantity,
+            0
+          );
+          document.getElementById("cart-count").textContent = totalItems;
+        }
+
+        updateCartDisplay();
+        updateCartCount();
+
+        cartItemsContainer.addEventListener("click", function (event) {
+          if (event.target.classList.contains("trash-bin")) {
+            const index = event.target.getAttribute("data-index");
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartDisplay();
+            updateCartCount();
+          }
+        });
+
+        applyCouponButton.addEventListener("click", function (event) {
+          event.preventDefault();
+          const couponValue = document.getElementById("coupon-input").value;
+          if (couponValue === "") {
+            let subtotal = parseFloat(
+              cartSubtotalElement.textContent.replace("$", "")
+            );
+            const discount = 10;
+            subtotal -= discount;
+            subtotal = Math.max(subtotal, 0);
+            cartSubtotalElement.textContent = "$" + subtotal.toFixed(2);
+            finalTotalElement.textContent = "$" + subtotal.toFixed(2);
+            alert("Coupon applied successfully!");
+          } else {
+            alert("Invalid coupon code. Please try again.");
+          }
+        });
+        /*Paypal */
+        document
+          .getElementById("paypal-custom-button")
+          .addEventListener("click", function () {
+            this.style.display = "none";
+            document.getElementById("paypal-button").style.display = "block";
+            paypal
+              .Buttons({
+                createOrder: function (data, actions) {
+                  return actions.order.create({
+                    purchase_units: [
+                      {
+                        amount: {
+                          value: document
+                            .getElementById("final-total")
+                            .textContent.replace("$", ""),
+                        },
+                      },
+                    ],
+                  });
+                },
+                onApprove: function (data, actions) {
+                  return actions.order.capture().then(function (details) {
+                    alert(
+                      "Transaction completed by " +
+                      details.payer.name.given_name
+                    );
+                  });
+                },
+              })
+              .render("#paypal-button");
+          });
+        if (clearCartButton) {
+          clearCartButton.addEventListener("click", function () {
+            localStorage.removeItem("cart");
+            updateCartDisplay();
+            alert("Cart cleared!");
+          });
+        }
+      });
+    </script>
+    <script src="script.js"></script>
+  </div>
+</body>
+
+</html>
