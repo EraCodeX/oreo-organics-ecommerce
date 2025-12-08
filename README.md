@@ -4,7 +4,7 @@ Oreo Organics is a responsive e-commerce platform designed for selling organic p
 
 🔗 Live Demo & Code
 
-Demo: http://eranatural.site/
+[Demo](http://eranatural.site/)
 
 Code: GitHub
 
