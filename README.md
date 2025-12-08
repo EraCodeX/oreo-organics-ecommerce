@@ -2,7 +2,7 @@ Oreo Organics 🌿
 
 Oreo Organics is a responsive e-commerce platform designed for selling organic products and sharing healthy recipes. It combines an elegant frontend with a robust PHP/MySQL backend and secure PayPal payment integration. The platform also includes fully functional Contact and About pages powered by Formspree.
 
-🔗 Live Demo & Code
+🌐 Live Demo
 
 [Demo](http://eranatural.site/)
 
