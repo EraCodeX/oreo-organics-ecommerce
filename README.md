@@ -13,9 +13,18 @@
 ---
 
 ## 🚀 Overview
-Oreo Organics is a **modern, responsive e-commerce platform** designed for selling **organic products** and sharing healthy recipes.  
-The platform combines an elegant **frontend** with a **robust PHP/MySQL backend** and **secure PayPal payment integration**.  
-Fully functional **Contact** and **About** pages are powered by **Formspree**, ensuring seamless user interaction.
+Oreo Organics is a **modern, responsive e-commerce platform** for selling **organic products** and sharing healthy recipes.  
+It combines an elegant **frontend** with a **robust PHP/MySQL backend** and **secure PayPal payment integration**.  
+Fully functional **Contact** and **About** pages are powered by **Formspree**.
+
+---
+
+## 🌐 Live Demo
+<div align="center" style="margin: 1rem 0;">
+  <a href="https://your-live-demo-link.com" target="_blank" style="background-color:#10b981;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">
+    🚀 Visit Live Demo
+  </a>
+</div>
 
 ---
 
@@ -89,7 +98,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**, e
 ---
 
 ## ⚡ Getting Started
-```
+```bash
 # Clone the repository
 git clone https://github.com/EraCodeX/oreo-organics.git
 cd oreo-organics
@@ -97,4 +106,5 @@ cd oreo-organics
 # Open index.html in browser for frontend demo
 # For backend:
 # Ensure you have PHP & MySQL setup
+
 
