@@ -101,7 +101,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ```bash
 # Clone the repository
 git clone https://github.com/EraCodeX/oreo-organics-ecommerce.git
-cd oreo-organics
+cd oreo-organics-ecommerce
 
 # Open index.html in browser for frontend demo
 # For backend:
