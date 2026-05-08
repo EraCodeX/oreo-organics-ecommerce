@@ -74,18 +74,15 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 
 <div align="center">
 
-<img src="./images/index.png" width="80%" />
+<img src="./images/index.png" width="45%" />
+<img src="./images/product.png" width="45%" />
+
 <br><br>
 
-<img src="./images/product.png" width="80%" />
-<br><br>
+<img src="./images/cart.png" width="45%" />
+<img src="./images/responsive.png" width="45%" />
 
-<img src="./images/cart.png" width="80%" />
-<br><br>
-
-<img src="./images/responsive.png" width="80%" />
-
-## </div>
+</div>
 
 ## 🗂 Project Structure
 
