@@ -72,17 +72,15 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 
 ## 📸 Screenshots
 
-## 📸 Screenshots
-
 <div align="center">
 
-<img src="./images/index.png" width="400" />
-<img src="./images/product.png" width="400" />
+<img src="./images/index.png" width="42%" />
+<img src="./images/product.png" width="42%" />
 
 <br><br>
 
-<img src="./images/cart.png" width="400" />
-<img src="./images/responsive.png" width="400" />
+<img src="./images/cart.png" width="42%" />
+<img src="./images/responsive.png" width="42%" />
 
 </div>
 
