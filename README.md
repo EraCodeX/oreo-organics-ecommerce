@@ -1,4 +1,5 @@
 # 🌿 Oreo Organics
+
 **Responsive E-commerce Platform for Organic Products**
 
 <div align="center">
@@ -13,6 +14,7 @@
 ---
 
 ## 🚀 Overview
+
 Oreo Organics is a **modern, responsive e-commerce platform** for selling **organic products** and sharing healthy recipes.  
 It combines an elegant **frontend** with a **robust PHP/MySQL backend** and **secure PayPal payment integration**.  
 Fully functional **Contact** and **About** pages are powered by **Formspree**.
@@ -20,6 +22,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ---
 
 ## 🌐 Live Demo
+
 <div align="center" style="margin: 1rem 0;">
   <a href="https://eranatural.site/ " target="_blank" style="background-color:#10b981;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">
     🚀 Visit Live Demo
@@ -29,6 +32,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ---
 
 ## 🛠 Technologies & Tools
+
 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
   <div style="background:#e0f2fe; color:#0369a1; padding:5px 10px; border-radius:6px;">HTML5</div>
   <div style="background:#fef9c3; color:#ca8a04; padding:5px 10px; border-radius:6px;">CSS3</div>
@@ -42,6 +46,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ---
 
 ## ✨ Key Features
+
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
   <div style="background:#dbeafe; color:#1e40af; padding:12px; border-radius:10px; flex:0 0 220px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
     🛒 <strong>Admin Dashboard</strong><br>Manage products efficiently
@@ -66,14 +71,21 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ---
 
 ## 📸 Screenshots
-<div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
-  <img src="./images/index.png" alt="Homepage" style="width:300px; border-radius:8px;">
-  <img src="./images/product.png" alt="Products" style="width:300px; border-radius:8px;">
-  <img src="./images/cart.png" alt="Cart" style="width:300px; border-radius:8px;">
-  <img src="./images/contact.png" alt="Contact Page" style="width:300px; border-radius:8px;">
-</div>
 
----
+<div align="center">
+
+<img src="./images/index.png" width="80%" />
+<br><br>
+
+<img src="./images/product.png" width="80%" />
+<br><br>
+
+<img src="./images/cart.png" width="80%" />
+<br><br>
+
+<img src="./images/responsive.png" width="80%" />
+
+## </div>
 
 ## 🗂 Project Structure
 
@@ -98,6 +110,7 @@ Fully functional **Contact** and **About** pages are powered by **Formspree**.
 ---
 
 ## ⚡ Getting Started
+
 ```bash
 # Clone the repository
 git clone https://github.com/EraCodeX/oreo-organics-ecommerce.git
@@ -108,3 +121,4 @@ cd oreo-organics-ecommerce
 # Ensure you have PHP & MySQL setup
 
 
+```
